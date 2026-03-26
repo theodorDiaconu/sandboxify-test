@@ -1,0 +1,15 @@
+{
+  "buckets": {
+    "cpu_only": {
+      "allowNet": false,
+      "allowFsRead": ["./src", "./node_modules"],
+      "allowFsWrite": [],
+      "allowChildProcess": false,
+      "allowWorker": false,
+      "allowAddons": false
+    }
+  },
+  "packages": {
+    "./src/pdf-service.mjs": "cpu_only"
+  }
+}
