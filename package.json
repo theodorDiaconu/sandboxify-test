@@ -7,9 +7,9 @@
   "scripts": {
     "build-manifest": "sandboxify build-manifest",
     "prestart": "sandboxify build-manifest",
-    "start": "node --import sandboxify/register ./server.mjs",
+    "start": "node --import sandboxify/register ./src/server.mjs",
     "predev": "sandboxify build-manifest",
-    "dev": "node --watch --import sandboxify/register ./server.mjs"
+    "dev": "node --watch --import sandboxify/register ./src/server.mjs"
   },
   "dependencies": {
     "express": "^5.2.1",

@@ -1,5 +1,5 @@
 import express from "express";
-import { probeSandboxFs, renderHtmlPdf } from "./src/pdf-service.mjs";
+import { probeSandboxFs, renderHtmlPdf } from "./pdf-service.mjs";
 
 const app = express();
 const port = Number.parseInt(process.env.PORT ?? "3000", 10);
@@ -15,6 +15,24 @@ app.get("/", (_req, res) => {
 app.get("/sandbox-check", async (_req, res, next) => {
   try {
     res.json(await probeSandboxFs());
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get("/direct-package-check", async (_req, res, next) => {
+  try {
+    const htmlToPdfmakeModule = await import("html-to-pdfmake");
+    const htmlToPdfmake =
+      htmlToPdfmakeModule.default ?? htmlToPdfmakeModule;
+
+    res.json({
+      package: "html-to-pdfmake",
+      directPackageProbe: await htmlToPdfmake("__sandboxify_probe__"),
+      mappedPackages: ["html-to-pdfmake", "jsdom", "pdfmake"],
+      note:
+        "html-to-pdfmake is direct-call friendly. jsdom and pdfmake are also mapped in policy, but they are more practical behind the sandboxed adapter route.",
+    });
   } catch (error) {
     next(error);
   }

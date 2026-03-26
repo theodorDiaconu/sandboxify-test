@@ -6,10 +6,12 @@
       "allowFsWrite": [],
       "allowChildProcess": false,
       "allowWorker": false,
-      "allowAddons": false
-    }
+      "allowAddons": false,
+    },
   },
   "packages": {
-    "./src/pdf-service.mjs": "cpu_only"
-  }
+    "html-to-pdfmake": "cpu_only",
+    "jsdom": "cpu_only",
+    "pdfmake": "cpu_only",
+  },
 }

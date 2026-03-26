@@ -6,7 +6,7 @@ import htmlToPdfmake from "html-to-pdfmake";
 
 const robotoBaseUrl = new URL("../node_modules/pdfmake/fonts/Roboto/", import.meta.url);
 const allowedFontPath = fileURLToPath(new URL("Roboto-Regular.ttf", robotoBaseUrl));
-const deniedReadPath = fileURLToPath(new URL("../server.mjs", import.meta.url));
+const deniedReadPath = fileURLToPath(new URL("./server.mjs", import.meta.url));
 const deniedWritePath = fileURLToPath(new URL("../sandbox-write-attempt.txt", import.meta.url));
 const { window } = new JSDOM("");
 
