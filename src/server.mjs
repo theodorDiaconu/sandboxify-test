@@ -29,9 +29,9 @@ app.get("/direct-package-check", async (_req, res, next) => {
     res.json({
       package: "html-to-pdfmake",
       directPackageProbe: await htmlToPdfmake("__sandboxify_probe__"),
-      mappedPackages: ["html-to-pdfmake", "jsdom", "pdfmake"],
+      mappedPackages: ["html-to-pdfmake"],
       note:
-        "html-to-pdfmake is direct-call friendly. jsdom and pdfmake are also mapped in policy, but they are more practical behind the sandboxed adapter route.",
+        "html-to-pdfmake is direct-call friendly. The PDF route still goes through the sandboxed adapter because jsdom and pdfmake are more practical behind one function-shaped boundary.",
     });
   } catch (error) {
     next(error);

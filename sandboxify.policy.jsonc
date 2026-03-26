@@ -10,6 +10,8 @@
     },
   },
   "packages": {
+    // Relative files which will be checked.
+    "./src/pdf-service.mjs": "cpu_only",
     "html-to-pdfmake": "cpu_only",
     "jsdom": "cpu_only",
     "pdfmake": "cpu_only",

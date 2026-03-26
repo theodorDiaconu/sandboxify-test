@@ -16,6 +16,6 @@
     "html-to-pdfmake": "^2.5.33",
     "jsdom": "^29.0.1",
     "pdfmake": "^0.3.7",
-    "sandboxify": "file:../node-sec"
+    "sandboxify": "^0.0.0"
   }
 }

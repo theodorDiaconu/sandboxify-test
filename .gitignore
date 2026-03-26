@@ -1,2 +1,4 @@
 node_modules
 .sandboxify
+package-write-attempt.txt
+sandbox-write-attempt.txt
